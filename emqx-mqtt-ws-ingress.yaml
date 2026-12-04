@@ -4,9 +4,16 @@ metadata:
   name: emqx-mqtt-ws-ingress
   namespace: default
   annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: web
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
 spec:
   ingressClassName: traefik
+  tls:
+    - hosts:
+        - client.transhola.com
+        - operator.transhola.com
+        - admin.transhola.com
+      secretName: transhola-ecosystem-tls
   rules:
     - host: client.transhola.com
       http:

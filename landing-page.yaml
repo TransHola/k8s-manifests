@@ -49,9 +49,25 @@ metadata:
   name: landing-page-ingress
   namespace: default
   annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: web
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
 spec:
   ingressClassName: traefik
+  tls:
+  - hosts:
+    - transhola.com
+    - www.transhola.com
+    - bushola.com
+    - www.bushola.com
+    - tourshola.com
+    - www.tourshola.com
+    - carshola.com
+    - www.carshola.com
+    - rideshola.com
+    - www.rideshola.com
+    - truckshola.com
+    - www.truckshola.com
+    secretName: transhola-ecosystem-tls
   rules:
   # 1. TransHola (Corporate Parent Ecosystem)
   - host: transhola.com
@@ -220,10 +236,16 @@ metadata:
   name: tourhola-alias-redirect-ingress
   namespace: default
   annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: web
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
     traefik.ingress.kubernetes.io/router.middlewares: default-redirect-tourhola-to-tourshola@kubernetescrd
 spec:
   ingressClassName: traefik
+  tls:
+  - hosts:
+    - tourhola.com
+    - www.tourhola.com
+    secretName: transhola-ecosystem-tls
   rules:
   - host: tourhola.com
     http:
@@ -252,10 +274,16 @@ metadata:
   name: ridehola-alias-redirect-ingress
   namespace: default
   annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: web
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
     traefik.ingress.kubernetes.io/router.middlewares: default-redirect-ridehola-to-rideshola@kubernetescrd
 spec:
   ingressClassName: traefik
+  tls:
+  - hosts:
+    - ridehola.com
+    - www.ridehola.com
+    secretName: transhola-ecosystem-tls
   rules:
   - host: ridehola.com
     http:
@@ -284,10 +312,16 @@ metadata:
   name: truckhola-alias-redirect-ingress
   namespace: default
   annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: web
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
     traefik.ingress.kubernetes.io/router.middlewares: default-redirect-truckhola-to-truckshola@kubernetescrd
 spec:
   ingressClassName: traefik
+  tls:
+  - hosts:
+    - truckhola.com
+    - www.truckhola.com
+    secretName: transhola-ecosystem-tls
   rules:
   - host: truckhola.com
     http:

@@ -67,8 +67,13 @@ kind: Ingress
 metadata:
   name: superadmin-ingress
   annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: web
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
 spec:
+  tls:
+  - hosts:
+    - admin.transhola.com
+    secretName: transhola-ecosystem-tls
   rules:
   - host: admin.transhola.com
     http:
