@@ -30,7 +30,7 @@ spec:
         - name: SUPABASE_INTERNAL_URL
           value: "http://supabase-kong:8000"
         - name: NEXT_PUBLIC_SUPABASE_URL
-          value: "http://supabase-kong:8000"
+          value: "https://operator.transhola.com"
         - name: NEXT_PUBLIC_SUPABASE_ANON_KEY
           value: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0"
         - name: SUPABASE_SERVICE_ROLE_KEY
@@ -67,7 +67,7 @@ kind: Ingress
 metadata:
   name: fleet-operators-ingress
   annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
     traefik.ingress.kubernetes.io/router.tls: "true"
 spec:
   tls:
