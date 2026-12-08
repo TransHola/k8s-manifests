@@ -4,7 +4,12 @@ metadata:
   name: landing-page
   namespace: default
 spec:
-  replicas: 1
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   selector:
     matchLabels:
       app: landing-page
@@ -13,12 +18,17 @@ spec:
       labels:
         app: landing-page
     spec:
+      terminationGracePeriodSeconds: 15
       containers:
       - name: landing-page
         image: localhost:5000/landing-page:latest
         imagePullPolicy: Always
         ports:
         - containerPort: 80
+        lifecycle:
+          preStop:
+            exec:
+              command: ["sh", "-c", "sleep 5"]
         readinessProbe:
           httpGet:
             path: /favicon.ico
