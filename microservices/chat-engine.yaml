@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chat-engine
+  namespace: default
+  labels:
+    app: chat-engine
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chat-engine
+  template:
+    metadata:
+      labels:
+        app: chat-engine
+    spec:
+      containers:
+      - name: chat-engine
+        image: localhost:5000/chat-engine:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 4080
+        env:
+        - name: PORT
+          value: "4080"
+        - name: CHAT_ENGINE_PORT
+          value: "4080"
+        - name: SUPABASE_URL
+          value: "http://supabase-kong:8000"
+        - name: NEXT_PUBLIC_SUPABASE_URL
+          value: "http://supabase-kong:8000"
+        - name: SUPABASE_SERVICE_ROLE_KEY
+          value: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImV4cCI6MTk4MzgxMjk5Nn0.EGIM96RAZx35lJzdJsyH-qQwv8Hdp7fsn3W0YpN81IU"
+        - name: REDIS_URL
+          value: "redis://redis:6379"
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 4080
+          initialDelaySeconds: 2
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 4080
+          initialDelaySeconds: 5
+          periodSeconds: 15
+        resources:
+          requests:
+            memory: "64Mi"
+          limits:
+            memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: chat-engine
+  namespace: default
+spec:
+  selector:
+    app: chat-engine
+  ports:
+  - port: 4080
+    targetPort: 4080
+    protocol: TCP

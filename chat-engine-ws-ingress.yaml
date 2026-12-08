@@ -1,0 +1,47 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: chat-engine-ws-ingress
+  namespace: default
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: client.transhola.com
+      http:
+        paths:
+          - path: /ws/chat
+            pathType: Prefix
+            backend:
+              service:
+                name: chat-engine
+                port:
+                  number: 4080
+    - host: operator.transhola.com
+      http:
+        paths:
+          - path: /ws/chat
+            pathType: Prefix
+            backend:
+              service:
+                name: chat-engine
+                port:
+                  number: 4080
+    - host: admin.transhola.com
+      http:
+        paths:
+          - path: /ws/chat
+            pathType: Prefix
+            backend:
+              service:
+                name: chat-engine
+                port:
+                  number: 4080
+  tls:
+    - hosts:
+        - client.transhola.com
+        - operator.transhola.com
+        - admin.transhola.com
+      secretName: transhola-ecosystem-tls

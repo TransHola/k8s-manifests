@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fleet-optimization-engine
+  namespace: default
+  labels:
+    app: fleet-optimization-engine
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fleet-optimization-engine
+  template:
+    metadata:
+      labels:
+        app: fleet-optimization-engine
+    spec:
+      containers:
+      - name: fleet-optimization-engine
+        image: localhost:5000/fleet-optimization-engine:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 4060
+        env:
+        - name: PORT
+          value: "4060"
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 4060
+          initialDelaySeconds: 2
+          periodSeconds: 10
+        resources:
+          requests:
+            memory: "48Mi"
+          limits:
+            memory: "192Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fleet-optimization-engine
+  namespace: default
+spec:
+  selector:
+    app: fleet-optimization-engine
+  ports:
+  - port: 4060
+    targetPort: 4060
+    protocol: TCP

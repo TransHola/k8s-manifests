@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: redpanda
-        image: docker.redpanda.com/redpandadata/redpanda:latest
+        image: docker.redpanda.com/redpandadata/redpanda:v24.2.12
         args:
         - start
         - --smp
@@ -35,7 +35,7 @@ spec:
           mountPath: /var/lib/redpanda/data
         resources:
           limits:
-            memory: "700Mi"
+            memory: "1Gi"
   volumeClaimTemplates:
   - metadata:
       name: redpanda-data
