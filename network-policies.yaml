@@ -19,7 +19,7 @@ metadata:
 spec:
   podSelector:
     matchExpressions:
-      - {key: app, operator: In, values: [api-gateway, superadmin, fleet-operators, clients-web, landing-page, chat-engine, emqx]}
+      - {key: app, operator: In, values: [api-gateway, superadmin, fleet-operators, clients-web, landing-page, chat-engine, gis-engine, emqx]}
   policyTypes:
   - Ingress
   ingress:
