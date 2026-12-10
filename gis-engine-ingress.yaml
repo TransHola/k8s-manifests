@@ -1,0 +1,47 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: gis-engine-ingress
+  namespace: default
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
+spec:
+  ingressClassName: traefik
+  rules:
+  - host: client.transhola.com
+    http:
+      paths:
+      - path: /api/gis
+        pathType: Prefix
+        backend:
+          service:
+            name: gis-engine
+            port:
+              number: 4000
+  - host: operator.transhola.com
+    http:
+      paths:
+      - path: /api/gis
+        pathType: Prefix
+        backend:
+          service:
+            name: gis-engine
+            port:
+              number: 4000
+  - host: admin.transhola.com
+    http:
+      paths:
+      - path: /api/gis
+        pathType: Prefix
+        backend:
+          service:
+            name: gis-engine
+            port:
+              number: 4000
+  tls:
+  - hosts:
+    - client.transhola.com
+    - operator.transhola.com
+    - admin.transhola.com
+    secretName: transhola-ecosystem-tls

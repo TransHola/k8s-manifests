@@ -33,11 +33,23 @@ spec:
           value: "redis://redis:6379"
         - name: OSRM_URL
           value: "http://osrm-backend:5000"
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 4000
+          initialDelaySeconds: 2
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 4000
+          initialDelaySeconds: 5
+          periodSeconds: 15
         resources:
           requests:
             memory: "32Mi"
           limits:
-            memory: "128Mi"
+            memory: "256Mi"
 ---
 apiVersion: v1
 kind: Service
